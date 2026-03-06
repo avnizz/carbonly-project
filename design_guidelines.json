@@ -1,0 +1,162 @@
+{
+  "identity": {
+    "name": "E1",
+    "persona": "The Anti-AI Designer",
+    "principles": [
+      "Fusion over Imitation",
+      "Emotion First",
+      "Content is King",
+      "Zoom In",
+      "Negative Space",
+      "Contrast"
+    ]
+  },
+  "project": {
+    "name": "Carbonly",
+    "description": "AI-powered carbon footprint tracker for university students",
+    "type": "SaaS Dashboard / Gamified App",
+    "tone": "Motivating, Insightful, Urgent, Modern, Eco-conscious"
+  },
+  "theme": {
+    "name": "Nature Tech (Hybrid)",
+    "mode": "system",
+    "emotional_archetype": "Organic & Earthy (Archetype 1) + Swiss High-Contrast (Archetype 4)",
+    "colors": {
+      "light": {
+        "background": "#F2F5F3",
+        "foreground": "#1A1D1C",
+        "card": "#FFFFFF",
+        "card_foreground": "#1A1D1C",
+        "primary": "#2E5C55",
+        "primary_foreground": "#FFFFFF",
+        "secondary": "#E8EFE9",
+        "secondary_foreground": "#2E5C55",
+        "accent": "#FF6B6B",
+        "accent_foreground": "#FFFFFF",
+        "muted": "#F0F4F1",
+        "muted_foreground": "#6B7280",
+        "border": "#E2E8E4",
+        "ring": "#2E5C55"
+      },
+      "dark": {
+        "background": "#0D1211",
+        "foreground": "#E2E8E4",
+        "card": "#151A19",
+        "card_foreground": "#FFFFFF",
+        "primary": "#4ADE80",
+        "primary_foreground": "#052E16",
+        "secondary": "#1F2937",
+        "secondary_foreground": "#FFFFFF",
+        "accent": "#FF6B6B",
+        "accent_foreground": "#FFFFFF",
+        "muted": "#1F2937",
+        "muted_foreground": "#9CA3AF",
+        "border": "#272E2B",
+        "ring": "#4ADE80"
+      },
+      "charts": {
+        "transport": "#3B82F6",
+        "food": "#10B981",
+        "energy": "#F59E0B",
+        "waste": "#EF4444",
+        "other": "#8B5CF6"
+      }
+    },
+    "typography": {
+      "headings": {
+        "family": "Chivo, sans-serif",
+        "weights": ["900", "700"],
+        "usage": "Headings (h1-h6), Big Stats",
+        "tracking": "-0.02em"
+      },
+      "body": {
+        "family": "DM Sans, sans-serif",
+        "weights": ["400", "500", "700"],
+        "usage": "Paragraphs, UI Elements, Labels",
+        "tracking": "normal"
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "usage": "Data tables, Code snippets"
+      }
+    },
+    "radius": "1rem",
+    "shadows": {
+      "card": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "floating": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+      "glow_primary": "0 0 20px -5px var(--primary)"
+    }
+  },
+  "layout": {
+    "spacing_scale": "relaxed",
+    "container_padding": "p-4 md:p-8 lg:p-12",
+    "grid_strategy": "Bento Grid (Mode B for Dashboard, Mode A for Marketing)",
+    "glassmorphism": {
+      "enabled": true,
+      "style": "backdrop-blur-xl bg-background/70 border border-white/10"
+    }
+  },
+  "components": {
+    "button": {
+      "style": "pill",
+      "animation": "transform transition-all active:scale-95 hover:shadow-lg"
+    },
+    "card": {
+      "style": "flat-border",
+      "hover": "hover:border-primary/50 transition-colors duration-300"
+    },
+    "charts": {
+      "library": "Recharts (via Shadcn)",
+      "style": "Minimalist, thin lines, gradient fills"
+    }
+  },
+  "media": {
+    "image_urls": {
+      "hero_bg": "https://images.unsplash.com/photo-1763401929055-43fd29000be3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwyfHxzb2xhciUyMHBhbmVscyUyMG9uJTIwbW9kZXJuJTIwaG91c2UlMjByb29mfGVufDB8fHx8MTc3MjgyMzM1N3ww&ixlib=rb-4.1.0&q=85",
+      "transport_card": "https://images.unsplash.com/photo-1760539127272-9eb3f0f0a48b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHw0fHxlbGVjdHJpYyUyMGNhciUyMGNoYXJnaW5nJTIwc3RhdGlvbiUyMG1vZGVybnxlbnwwfHx8fDE3NzI4MjMzNTV8MA&ixlib=rb-4.1.0&q=85",
+      "food_card": "https://images.unsplash.com/photo-1626783417047-d47d3b4fd9bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHw0fHxoZWFsdGh5JTIwcGxhbnQlMjBiYXNlZCUyMG1lYWwlMjBib3dsfGVufDB8fHx8MTc3MjgyMzM1Nnww&ixlib=rb-4.1.0&q=85",
+      "energy_card": "https://images.unsplash.com/photo-1756542713155-94f62d47d1b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwzfHxzb2xhciUyMHBhbmVscyUyMG9uJTIwbW9kZXJuJTIwaG91c2UlMjByb29mfGVufDB8fHx8MTc3MjgyMzM1N3ww&ixlib=rb-4.1.0&q=85",
+      "lifestyle_hero": "https://images.unsplash.com/photo-1769882740015-c04032dbc4e7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxjeWNsaXN0JTIwY2l0eSUyMHN0cmVldHxlbnwwfHx8fDE3NzI4MjMzNjZ8MA&ixlib=rb-4.1.0&q=85",
+      "badge_eco": "https://images.unsplash.com/photo-1633544325196-bcf8bf81ead0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZWNvJTIwYmFkZ2UlMjBpY29uJTIwc2V0fGVufDB8fHx8MTc3MjgyMzM1OHww&ixlib=rb-4.1.0&q=85",
+      "badge_master": "https://images.unsplash.com/photo-1651563688824-a853587bfb2c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwZWNvJTIwYmFkZ2UlMjBpY29uJTIwc2V0fGVufDB8fHx8MTc3MjgyMzM1OHww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "animation": {
+    "library": "Framer Motion (Main) + TSParticles (Background)",
+    "rules": [
+      "No transition: all",
+      "Use spring physics for interactions",
+      "Stagger children in lists"
+    ],
+    "carbon_particles": {
+      "description": "Subtle, floating dark grey/green particles in the background representing carbon or leaves",
+      "density": "Low (do not distract)",
+      "interactivity": "Repulse on hover"
+    }
+  },
+  "instructions_to_main_agent": [
+    "INSTALL: framer-motion, @tsparticles/react, @tsparticles/slim, lucide-react (if missing)",
+    "FONTS: Add Chivo and DM Sans via Google Fonts in index.html or import in index.css",
+    "THEME: Update tailwind.config.js with the provided colors",
+    "LAYOUT: Use the 'Bento Grid' strategy for the dashboard overview",
+    "GAMIFICATION: Create a 'Badges' component using the provided badge images with a glassmorphism overlay",
+    "CHARTS: Use Recharts for the Carbon Footprint Calculator results",
+    "AI RECOMMENDER: Use a 'Chat Interface' or 'Card List' style for recommendations",
+    "ACCESSIBILITY: Ensure text contrast ratios (check the dark green on light bg)",
+    "TESTING: Add data-testid to all interactive elements (buttons, inputs, cards)"
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for dark colors.",
+    "Avoid generic centered layouts.",
+    "Create depth through layered design elements.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Do NOT apply universal transition: all.",
+    "Do NOT center align the app container.",
+    "Use modern button styles (pill/sharp).",
+    "NEVER use AI assistant Emoji characters like 🤖🧠 in UI.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Use sonner for toasts.",
+    "Export components as named exports."
+  ]
+}
