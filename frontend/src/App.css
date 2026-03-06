@@ -1,34 +1,213 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+/* Main app styles */
+.app-container {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    position: relative;
 }
 
-.App-link {
-    color: #61dafb;
+/* Sidebar navigation */
+.sidebar {
+    @apply fixed left-0 top-0 h-full w-64 bg-card border-r border-border p-6 z-40;
+    @apply transform transition-transform duration-300 ease-in-out;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.sidebar-collapsed {
+    @apply -translate-x-full lg:translate-x-0 lg:w-20;
+}
+
+/* Main content area */
+.main-content {
+    @apply ml-0 lg:ml-64 p-4 md:p-8 transition-all duration-300;
+}
+
+.main-content-expanded {
+    @apply lg:ml-20;
+}
+
+/* Category colors */
+.category-transport {
+    @apply text-blue-500 bg-blue-500/10 border-blue-500/20;
+}
+
+.category-food {
+    @apply text-emerald-500 bg-emerald-500/10 border-emerald-500/20;
+}
+
+.category-energy {
+    @apply text-amber-500 bg-amber-500/10 border-amber-500/20;
+}
+
+/* Activity icons */
+.activity-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+}
+
+/* Chart container */
+.chart-container {
+    @apply w-full h-64 md:h-80;
+}
+
+/* Badge grid */
+.badge-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4;
+}
+
+/* Badge card */
+.badge-card {
+    @apply relative flex flex-col items-center p-4 rounded-2xl border transition-all duration-300;
+    @apply hover:scale-105 hover:shadow-lg;
+}
+
+.badge-card.unlocked {
+    @apply bg-primary/10 border-primary/30;
+}
+
+.badge-card.locked {
+    @apply bg-muted border-border opacity-60 grayscale;
+}
+
+/* Leaderboard styles */
+.leaderboard-row {
+    @apply flex items-center gap-4 p-4 rounded-xl transition-colors duration-200;
+}
+
+.leaderboard-row:hover {
+    @apply bg-muted;
+}
+
+.leaderboard-rank {
+    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm;
+}
+
+.rank-1 {
+    @apply bg-yellow-500 text-yellow-900;
+}
+
+.rank-2 {
+    @apply bg-gray-300 text-gray-700;
+}
+
+.rank-3 {
+    @apply bg-amber-600 text-amber-100;
+}
+
+/* Challenge card */
+.challenge-card {
+    @apply p-6 rounded-2xl border bg-card transition-all duration-300;
+    @apply hover:border-primary/50 hover:shadow-lg;
+}
+
+.challenge-progress {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+}
+
+.challenge-progress-bar {
+    @apply h-full rounded-full bg-primary transition-all duration-500;
+}
+
+/* Recommendation card */
+.recommendation-card {
+    @apply p-4 rounded-xl border bg-card/50 backdrop-blur-sm;
+    @apply transition-all duration-300 hover:bg-card hover:shadow-md;
+}
+
+/* Form styles */
+.form-group {
+    @apply space-y-2;
+}
+
+.form-label {
+    @apply text-sm font-medium text-foreground;
+}
+
+/* Stat card */
+.stat-card {
+    @apply p-6 rounded-2xl border bg-card;
+    @apply transition-all duration-300 hover:shadow-lg;
+}
+
+.stat-value {
+    @apply text-3xl md:text-4xl font-bold;
+}
+
+.stat-label {
+    @apply text-sm text-muted-foreground;
+}
+
+/* Level progress */
+.level-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-primary/10 text-primary;
+}
+
+/* Streak display */
+.streak-display {
+    @apply flex items-center gap-2 text-orange-500;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center py-12 text-center;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 mb-4 text-muted-foreground/50;
+}
+
+/* Loading skeleton */
+.skeleton {
+    @apply animate-pulse bg-muted rounded;
+}
+
+/* Mobile menu button */
+.mobile-menu-btn {
+    @apply lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-card border shadow-lg;
+}
+
+/* Overlay for mobile menu */
+.menu-overlay {
+    @apply fixed inset-0 bg-black/50 z-30 lg:hidden;
+}
+
+/* Auth pages */
+.auth-container {
+    @apply min-h-screen flex items-center justify-center p-4;
+}
+
+.auth-card {
+    @apply w-full max-w-md p-8 rounded-2xl border bg-card shadow-xl;
+}
+
+/* Landing page */
+.landing-hero {
+    @apply min-h-screen flex flex-col items-center justify-center text-center p-4;
+}
+
+.landing-features {
+    @apply grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 py-20;
+}
+
+.feature-card {
+    @apply p-8 rounded-2xl border bg-card;
+    @apply transition-all duration-300 hover:shadow-xl hover:scale-105;
+}
+
+/* Dashboard grid */
+.dashboard-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Activity list */
+.activity-list {
+    @apply space-y-3;
+}
+
+.activity-item {
+    @apply flex items-center gap-4 p-4 rounded-xl border bg-card/50;
+    @apply transition-all duration-200 hover:bg-card hover:shadow-md;
+}
+
+/* Tooltip */
+.custom-tooltip {
+    @apply px-3 py-2 rounded-lg bg-card border shadow-lg text-sm;
 }
