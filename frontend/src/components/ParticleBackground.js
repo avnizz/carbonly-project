@@ -20,7 +20,7 @@ export const ParticleBackground = () => {
     interactivity: {
       events: {
         onHover: {
-          enable: true,
+          enable: false,
           mode: "repulse",
         },
       },
@@ -70,14 +70,18 @@ export const ParticleBackground = () => {
       },
     },
     detectRetina: true,
+    fullScreen: {
+      enable: false,
+    },
   }), [theme]);
 
   return (
-    <div className="particles-container">
+    <div className="particles-container" style={{ pointerEvents: 'none' }}>
       <Particles
         id="tsparticles"
         init={particlesInit}
         options={options}
+        style={{ pointerEvents: 'none' }}
       />
     </div>
   );

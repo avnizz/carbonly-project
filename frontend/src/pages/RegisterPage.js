@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,12 +14,11 @@ export const RegisterPage = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const { register } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!name || !email || !password || !confirmPassword) {
       toast.error("Please fill in all fields");
       return;
@@ -37,13 +35,39 @@ export const RegisterPage = () => {
     }
 
     setLoading(true);
+
     try {
-      await register(email, password, name);
+      const res = await fetch("http://127.0.0.1:8000/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+        }),
+      });
+
+      let data = {};
+      try {
+        data = await res.json();
+      } catch (err) {
+        console.log("No JSON response");
+      }
+
+      console.log("Signup response:", data);
+
+      if (!res.ok) {
+        throw new Error(data?.detail || "Signup failed");
+      }
+
       toast.success("Account created successfully!");
-      navigate("/dashboard");
+      navigate("/login");
+
     } catch (error) {
-      const message = error.response?.data?.detail || "Registration failed. Please try again.";
-      toast.error(message);
+      console.log("Signup error:", error);
+      toast.error(error.message || "Registration failed");
     } finally {
       setLoading(false);
     }
@@ -56,8 +80,10 @@ export const RegisterPage = () => {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
-        {/* Back button */}
-        <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
+        >
           <ArrowLeft size={16} />
           <span>Back to home</span>
         </Link>
@@ -73,18 +99,19 @@ export const RegisterPage = () => {
               <Leaf className="w-8 h-8 text-primary-foreground" />
             </motion.div>
             <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-            <CardDescription>Start your journey to a greener lifestyle</CardDescription>
+            <CardDescription>
+              Start your journey to a greener lifestyle
+            </CardDescription>
           </CardHeader>
 
           <CardContent className="pt-6">
             <form onSubmit={handleSubmit} className="space-y-5">
+
               <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
+                <Label>Full Name</Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
-                    id="name"
-                    data-testid="register-name-input"
                     type="text"
                     placeholder="John Doe"
                     value={name}
@@ -96,12 +123,10 @@ export const RegisterPage = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label>Email</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
-                    id="email"
-                    data-testid="register-email-input"
                     type="email"
                     placeholder="you@example.com"
                     value={email}
@@ -113,12 +138,10 @@ export const RegisterPage = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label>Password</Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
-                    id="password"
-                    data-testid="register-password-input"
                     type="password"
                     placeholder="At least 6 characters"
                     value={password}
@@ -130,12 +153,10 @@ export const RegisterPage = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <Label>Confirm Password</Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
-                    id="confirmPassword"
-                    data-testid="register-confirm-password-input"
                     type="password"
                     placeholder="Confirm your password"
                     value={confirmPassword}
@@ -148,7 +169,6 @@ export const RegisterPage = () => {
 
               <Button
                 type="submit"
-                data-testid="register-submit-btn"
                 className="w-full h-12 rounded-xl text-base"
                 disabled={loading}
               >
@@ -161,18 +181,21 @@ export const RegisterPage = () => {
                   "Create Account"
                 )}
               </Button>
+
             </form>
 
             <div className="mt-6 text-center text-sm">
-              <span className="text-muted-foreground">Already have an account? </span>
+              <span className="text-muted-foreground">
+                Already have an account?{" "}
+              </span>
               <Link
                 to="/login"
-                data-testid="login-link"
                 className="text-primary font-medium hover:underline"
               >
                 Sign in
               </Link>
             </div>
+
           </CardContent>
         </Card>
       </motion.div>

@@ -117,7 +117,19 @@ code, .mono {
     width: 100%;
     height: 100%;
     z-index: -1;
-    pointer-events: none;
+    pointer-events: none !important;
+}
+
+.particles-container * {
+    pointer-events: none !important;
+}
+
+#tsparticles {
+    pointer-events: none !important;
+}
+
+#tsparticles canvas {
+    pointer-events: none !important;
 }
 
 /* Carbon particle animation */

@@ -12,7 +12,8 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from google import genai
+from contextlib import asynccontextmanager
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -21,6 +22,7 @@ load_dotenv(ROOT_DIR / '.env')
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+print("Using DB:", os.environ['DB_NAME'])
 
 # JWT Configuration
 JWT_SECRET = os.environ.get('JWT_SECRET', 'carbonly-secret-key-2024')
@@ -28,13 +30,26 @@ JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
 # OpenAI Configuration
-EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+
+ai_client = None
+if GEMINI_API_KEY:
+    ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
 # Security
 security = HTTPBearer()
 
 # Create the main app
-app = FastAPI(title="Carbonly API", description="AI-Powered Carbon Footprint Tracker")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    client.close()
+
+app = FastAPI(
+    title="Carbonly API",
+    description="AI-Powered Carbon Footprint Tracker",
+    lifespan=lifespan
+)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -741,37 +756,48 @@ Streak days: {current_user.get('streak_days', 0)}
 """
     
     # Try AI recommendations first
-    if EMERGENT_LLM_KEY:
+    # Try Gemini AI recommendations first
+    if ai_client:
         try:
-            chat = LlmChat(
-                api_key=EMERGENT_LLM_KEY,
-                session_id=f"carbonly-{current_user['id']}-{datetime.now().timestamp()}",
-                system_message="""You are an eco-friendly lifestyle coach helping users reduce their carbon footprint. 
-Provide 3-5 specific, actionable recommendations based on their data. Be encouraging and practical.
-Format each recommendation on a new line starting with a number and period.
-Keep recommendations concise (1-2 sentences each)."""
-            ).with_model("openai", "gpt-5.2")
-            
-            user_message = UserMessage(
-                text=f"Based on this user's carbon footprint data, provide personalized recommendations to reduce their environmental impact:\n{context}"
+            prompt = f"""
+You are an eco-friendly lifestyle coach helping users reduce their carbon footprint.
+
+User carbon footprint data:
+Transport: {round(category_totals['transport'], 2)} kg CO2
+Food: {round(category_totals['food'], 2)} kg CO2
+Energy: {round(category_totals['energy'], 2)} kg CO2
+
+Focus area: {focus}
+User level: {current_user.get('level', 1)}
+Streak days: {current_user.get('streak_days', 0)}
+
+Provide 3-5 actionable recommendations to reduce carbon emissions.
+Each recommendation should be concise and practical.
+"""
+
+            response = ai_client.models.generate_content(
+                model="gemini-1.5-flash",
+                contents=prompt
             )
-            
-            response = await chat.send_message(user_message)
-            
-            # Parse recommendations
-            lines = [line.strip() for line in response.strip().split('\n') if line.strip()]
+
+            text = response.text
+
+            lines = [line.strip() for line in text.split("\n") if line.strip()]
             recommendations = []
+
             for line in lines:
-                # Remove numbering if present
                 if line and line[0].isdigit():
-                    line = line.lstrip('0123456789.').strip()
-                if line:
-                    recommendations.append(line)
-            
-            if recommendations:
-                return RecommendationResponse(recommendations=recommendations[:5], personalized=True)
+                    line = line.lstrip("0123456789. ").strip()
+                recommendations.append(line)
+
+                if recommendations:
+                    return RecommendationResponse(
+                    recommendations=recommendations[:5],
+                    personalized=True
+                )
+
         except Exception as e:
-            logging.error(f"AI recommendation error: {e}")
+            logging.error(f"Gemini recommendation error: {e}")
     
     # Fallback to rule-based recommendations
     recommendations = []
@@ -822,6 +848,54 @@ async def get_emission_factors():
 @api_router.get("/")
 async def root():
     return {"message": "Carbonly API - AI-Powered Carbon Footprint Tracker"}
+
+ # ==================== SIMPLE ROUTES FOR FRONTEND ====================
+
+@app.post("/signup")
+async def simple_signup(user_data: UserCreate):
+    existing = await db.users.find_one({"email": user_data.email})
+    if existing:
+        raise HTTPException(status_code=400, detail="User already exists")
+
+    user_id = str(uuid.uuid4())
+    now = datetime.now(timezone.utc).isoformat()
+
+    user_doc = {
+        "id": user_id,
+        "email": user_data.email,
+        "password": hash_password(user_data.password),
+        "name": user_data.name,
+        "level": 1,
+        "total_carbon": 0.0,
+        "total_carbon_saved": 0.0,
+        "streak_days": 0,
+        "last_activity_date": "",
+        "created_at": now
+    }
+
+    await db.users.insert_one(user_doc)
+
+    return {"message": "User created successfully"}
+
+
+@app.post("/login")
+async def simple_login(credentials: UserLogin):
+    user = await db.users.find_one({"email": credentials.email})
+
+    if not user or not verify_password(credentials.password, user["password"]):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    token = create_token(user["id"], user["email"])
+
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": {
+            "id": user["id"],
+            "email": user["email"],
+            "name": user["name"]
+        }
+    }
 
 # Include the router
 app.include_router(api_router)
