@@ -30,7 +30,10 @@ next-env.d.ts
 dist/
 dist
 
+
 # Environment files (comprehensive coverage)
+backend/.env
+.env
 
 *token.json*
 *credentials.json*
